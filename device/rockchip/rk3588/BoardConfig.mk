@@ -43,7 +43,7 @@ BOARD_BLUETOOTH_SUPPORT := true
 PRODUCT_BOOT_DEVICE := fe2e0000.mmc
 PRODUCT_SDMMC_DEVICE := fe2c0000.mmc
 
-SF_PRIMARY_DISPLAY_ORIENTATION := 90
+SF_PRIMARY_DISPLAY_ORIENTATION := 0
 
 # Disable emulator for "make dist" until there is a 64-bit qemu kernel
 BUILD_EMULATOR := false
