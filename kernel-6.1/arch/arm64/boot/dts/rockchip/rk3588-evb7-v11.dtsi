@@ -274,7 +274,16 @@
 };
 
 &backlight {
-	pwms = <&pwm1 0 25000 0>;
+	pwms = <&pwm1 0 5000 0>;
+	/*
+	brightness-levels = <
+		0   15  30  45  60  75  90  105
+		120 135 150 165 180 195 210 225
+		240 255
+	>;
+	default-brightness-level = <200>;
+	*/
+	enable-gpios = <&gpio1 RK_PD7 GPIO_ACTIVE_HIGH>;
 	status = "okay";
 };
 
@@ -291,31 +300,31 @@
 };
 
 &dp0 {
-	status = "okay";
+	status = "disabled";
 };
 &dp0_in_vp2 {
-	status = "okay";
+	status = "disabled";
 };
 
 &dp0_sound{
-	status = "okay";
+	status = "disabled";
 };
 &dp1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&dp1m0_pins>;
-	status = "okay";
+	status = "disabled";
 };
 
 &dp1_in_vp2 {
-	status = "okay";
+	status = "disabled";
 };
 
 /*
  * mipi_dcphy0 needs to be enabled
  * when dsi0 is enabled
  */
-&dsi0 {
-	status = "okay";
+&dsi0 {  
+	status = "disabled";
 };
 
 &dsi0_in_vp2 {
@@ -323,10 +332,11 @@
 };
 
 &dsi0_in_vp3 {
-	status = "okay";
+	status = "disabled";
 };
 
 &dsi0_panel {
+	status = "disabled";
 	power-supply = <&vcc3v3_lcd_n>;
 	reset-gpios = <&gpio0 RK_PD3 GPIO_ACTIVE_LOW>;
 	pinctrl-names = "default";
@@ -402,15 +412,15 @@
 
 &hdmi1 {
 	enable-gpios = <&gpio4 RK_PB2 GPIO_ACTIVE_HIGH>;
-	status = "okay";
+	status = "disabled";
 };
 
 &hdmi1_in_vp1 {
-	status = "okay";
+	status = "disabled";
 };
 
 &hdmi1_sound {
-	status = "okay";
+	status = "disabled";
 };
 
 /* Should work with at least 128MB cma reserved above. */
@@ -432,6 +442,38 @@
 };
 
 &hdptxphy_hdmi1 {
+	status = "disabled";
+};
+
+/* eDP1 uses hdptxphy1 (combo PHY shared with HDMI1) */
+&hdptxphy1 {
+	status = "okay";
+};
+
+/* eDP1 controller */
+&edp1 {
+	status = "okay";
+	/*panel-self-test;*/
+	force-hpd;
+
+	ports {
+		port@1 {
+			reg = <1>;
+			edp1_out: endpoint {
+				remote-endpoint = <&panel_in_edp1>;
+			};
+		};
+	};
+};
+
+/* eDP1 -> VP2 */
+&edp1_in_vp0 {
+	status = "disabled";
+};
+&edp1_in_vp1 {
+	status = "disabled";
+};
+&edp1_in_vp2 {
 	status = "okay";
 };
 
@@ -869,7 +911,7 @@
 };
 
 &route_dsi0 {
-	status = "okay";
+	status = "disabled";
 	connect = <&vp3_out_dsi0>;
 };
 
@@ -883,7 +925,7 @@
 };
 
 &route_hdmi1 {
-	status = "okay";
+	status = "disabled";
 };
 
 &sata0 {
