@@ -274,7 +274,7 @@
 };
 
 &backlight {
-	pwms = <&pwm1 0 5000 0>;
+	pwms = <&pwm14 0 1000000 0>;
 	/*
 	brightness-levels = <
 		0   15  30  45  60  75  90  105
@@ -907,6 +907,11 @@
 
 &pwm3 {
 	pinctrl-0 = <&pwm3m1_pins>;
+	status = "okay";
+};
+
+&pwm14 {
+	pinctrl-0 = <&pwm14m2_pins>;
 	status = "okay";
 };
 
