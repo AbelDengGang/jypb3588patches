@@ -925,6 +925,11 @@
 	connect = <&vp3_out_dsi1>;
 };
 
+&route_edp1 {
+	connect = <&vp2_out_edp1>;
+	status = "okay";
+};
+
 &route_hdmi0 {
 	status = "okay";
 };
