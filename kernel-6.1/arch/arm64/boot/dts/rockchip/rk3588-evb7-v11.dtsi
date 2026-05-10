@@ -927,10 +927,12 @@
 
 &route_edp1 {
 	connect = <&vp2_out_edp1>;
+	logo,mode = "fullscreen";
 	status = "okay";
 };
 
 &route_hdmi0 {
+	logo,mode = "fullscreen";
 	status = "okay";
 };
 
